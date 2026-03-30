@@ -5,7 +5,7 @@ import {
   getKnowledgePackService,
   updateKnowledgePackService,
   upsertKnowledgePackService,
-} from "./trainerKnowladge.service";
+} from "../trainerKnowledge/trainerKnowledge.service";
 
 // GET /trainers/:id/knowledge-pack
 export const getKnowledgePack = async (

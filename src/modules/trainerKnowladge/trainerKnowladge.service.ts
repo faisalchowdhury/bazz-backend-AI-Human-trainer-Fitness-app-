@@ -2,12 +2,12 @@ import { ITrainerKnowledgePack } from "./trainerKnowladge.interface";
 import { TrainerKnowledgePackModel } from "./trainerKnowladge.model";
 
 // ── Get knowledge pack for a trainer ──────────────────────────
-export const getKnowledgePackService = async (trainerId: string) => {
+export const getKnowledgePack = async (trainerId: string) => {
   return await TrainerKnowledgePackModel.findOne({ trainerId }).lean();
 };
 
 // ── Create knowledge pack (first time setup) ──────────────────
-export const createKnowledgePackService = async (
+export const createKnowledgePack = async (
   trainerId: string,
   data: Partial<ITrainerKnowledgePack>,
 ) => {
@@ -19,7 +19,7 @@ export const createKnowledgePackService = async (
 };
 
 // ── Upsert knowledge pack (create or update in one call) ──────
-export const upsertKnowledgePackService = async (
+export const upsertKnowledgePack = async (
   trainerId: string,
   data: Partial<ITrainerKnowledgePack>,
 ) => {
@@ -31,7 +31,7 @@ export const upsertKnowledgePackService = async (
 };
 
 // ── Update knowledge pack ──────────────────────────────────────
-export const updateKnowledgePackService = async (
+export const updateKnowledgePack = async (
   trainerId: string,
   updates: Partial<ITrainerKnowledgePack>,
 ) => {
@@ -45,7 +45,7 @@ export const updateKnowledgePackService = async (
 };
 
 // ── Delete knowledge pack ──────────────────────────────────────
-export const deleteKnowledgePackService = async (trainerId: string) => {
+export const deleteKnowledgePack = async (trainerId: string) => {
   await TrainerKnowledgePackModel.findOneAndDelete({ trainerId });
   return { message: "Knowledge pack deleted" };
 };
